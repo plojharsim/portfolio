@@ -10,6 +10,13 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Smíchovská střední – neoficiální fan web",
+    description: "Neoficiální fanouškovská stránka o Smíchovské střední ve stylu zdi s vyvěšenými cedulemi a oznámeními. Škola ji neprovozuje, a proto web návštěvníky jasně odkazuje i na oficiální stránky ssps.cz.",
+    status: "Vydáno",
+    tags: ["Web", "Fan web"],
+    demo: "https://smichovskastredni.cz",
+  },
+  {
     title: "Classmate",
     description: "Aplikace pro celou třídu nebo školu s Bakaláři. Rozvrh se změnami v reálném čase, společné úkoly a testy, kalendář, známky a poznámky s nahrávkami z hodin na jednom místě. Funguje na telefonu i počítači, bez reklam, s dvoufázovým ověřením a podporou AI asistentů přes MCP.",
     status: "Ukončeno",

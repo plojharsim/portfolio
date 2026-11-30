@@ -1,7 +1,7 @@
 import { usePageTitle } from "@/hooks/use-page-title";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ExternalLink, Github, Folder, Code2, Layout, Database, Smartphone, ShoppingCart, Gift, Home, GraduationCap, Flame, Users } from "lucide-react";
+import { ExternalLink, Github, Folder, Code2, Layout, Database, Smartphone, ShoppingCart, Gift, Home, GraduationCap, Flame, Users, School } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { projects } from "@/data/projects";
@@ -24,6 +24,7 @@ const ProjectsPage = () => {
 
   // Definice ikon pro projekty
   const projectIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+    "Smíchovská střední – neoficiální fan web": School,
     "Classmate": Users,
     "Edu | by plojharsim": GraduationCap,
     "LUGAS s.r.o.": Flame,
