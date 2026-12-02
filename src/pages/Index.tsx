@@ -1,3 +1,6 @@
+import { useI18n } from "@/i18n";
+import { useHomeMeta } from "@/hooks/use-page-title";
+import { getAge } from "@/lib/age";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -8,6 +11,8 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 const Index = () => {
+  const { lang } = useI18n();
+  useHomeMeta(lang, getAge());
   return (
     <div className="min-h-screen bg-background">
       <Navigation />

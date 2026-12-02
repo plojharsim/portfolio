@@ -1,31 +1,33 @@
 import { Code2, Lightbulb, Rocket } from "lucide-react";
 import { getAge } from "@/lib/age";
 import CountUp from "@/components/CountUp";
+import { useI18n } from "@/i18n";
 import { projects } from "@/data/projects";
 
 const About = () => {
+  const { pick } = useI18n();
   const highlights = [
     {
       icon: Code2,
-      title: "Vášeň pro kód",
-      description: "Miluji řešení problémů pomocí kódu a vytváření užitečných aplikací.",
+      title: pick("Vášeň pro kód", "Passion for code"),
+      description: pick("Miluji řešení problémů pomocí kódu a vytváření užitečných aplikací.", "I love solving problems with code and building useful applications."),
     },
     {
       icon: Lightbulb,
-      title: "Neustálé učení",
-      description: "Každý den se učím nové technologie a zlepšuji své dovednosti.",
+      title: pick("Neustálé učení", "Constant learning"),
+      description: pick("Každý den se učím nové technologie a zlepšuji své dovednosti.", "Every day I learn new technologies and improve my skills."),
     },
     {
       icon: Rocket,
-      title: "Ambiciózní cíle",
-      description: "Chci se stát profesionálním vývojářem a pracovat na zajímavých projektech.",
+      title: pick("Ambiciózní cíle", "Ambitious goals"),
+      description: pick("Chci se stát profesionálním vývojářem a pracovat na zajímavých projektech.", "I want to become a professional developer and work on interesting projects."),
     },
   ];
 
   const stats = [
-    { value: new Date().getFullYear() - 2021, suffix: "", label: "let programuji" },
-    { value: projects.filter((p) => p.status === "Vydáno" || p.status === "Ukončeno").length, suffix: "", label: "vydaných projektů" },
-    { value: 6, suffix: "", label: "certifikátů z kroužků" },
+    { value: new Date().getFullYear() - 2021, suffix: "", label: pick("let programuji", "years of coding") },
+    { value: projects.filter((p) => p.status === "Vydáno" || p.status === "Ukončeno").length, suffix: "", label: pick("vydaných projektů", "released projects") },
+    { value: 6, suffix: "", label: pick("certifikátů z kroužků", "course certificates") },
   ];
 
   return (
@@ -36,13 +38,12 @@ const About = () => {
         <div className="max-w-4xl mx-auto">
           {/* Section header */}
           <div data-reveal className="text-center mb-16">
-            <h2 className="text-sm font-mono text-primary mb-4">// O MNĚ</h2>
+            <h2 className="text-sm font-mono text-primary mb-4">// {pick("O MNĚ", "ABOUT")}</h2>
             <h3 className="text-4xl md:text-5xl font-bold mb-6">
-              Kdo <span className="text-gradient">jsem?</span>
+              {pick("Kdo", "Who")} <span className="text-gradient">{pick("jsem?", "am I?")}</span>
             </h3>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Jsem Šimon, {getAge()}letý student z České republiky. Začal jsem programovat 
-              z čisté zvědavosti a teď je to moje největší vášeň.
+              {pick(`Jsem Šimon, ${getAge()}letý student z České republiky. Začal jsem programovat z čisté zvědavosti a teď je to moje největší vášeň.`, `I'm Šimon, a ${getAge()}-year-old student from the Czech Republic. I started coding out of pure curiosity and now it's my greatest passion.`)}
             </p>
           </div>
 
@@ -86,14 +87,24 @@ const About = () => {
             </div>
             <pre className="text-muted-foreground overflow-x-auto">
               <code>
-{`const plojharsim = {
+{pick(
+`const plojharsim = {
   jmeno: "Šimon Plojhar",
   prezdivka: "plojharsim",
   vek: ${getAge()},
   lokace: "Česká republika 🇨🇿",
   jazyky: ["Python", "HTML", "JavaScript"],
   zajmy: ["Vibecoding", "Selfhosting", "Turistika"]
-};`}
+};`,
+`const plojharsim = {
+  name: "Šimon Plojhar",
+  nickname: "plojharsim",
+  age: ${getAge()},
+  location: "Czech Republic 🇨🇿",
+  languages: ["Python", "HTML", "JavaScript"],
+  interests: ["Vibecoding", "Selfhosting", "Hiking"]
+};`
+)}
               </code>
             </pre>
           </div>

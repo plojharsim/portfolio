@@ -1,14 +1,17 @@
 import { usePageTitle } from "@/hooks/use-page-title";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useI18n } from "@/i18n";
 import { BookOpen, Rocket, Code, Gamepad2, GraduationCap, Heart, Monitor, Gift, Printer, Keyboard, FileText, Server, Cpu } from "lucide-react";
 
 const MyStory = () => {
-  usePageTitle("Můj příběh");
+  const { pick } = useI18n();
+  usePageTitle(pick("Můj příběh", "My story"));
+
   const vzdelaniBudoucnostiLink = (
-    <a 
-      href="https://vzdelanibudoucnosti.cz" 
-      target="_blank" 
+    <a
+      href="https://vzdelanibudoucnosti.cz"
+      target="_blank"
       rel="noopener noreferrer"
       className="text-primary hover:underline"
     >
@@ -17,76 +20,76 @@ const MyStory = () => {
   );
 
   const CertificateLink = ({ href }: { href: string }) => (
-    <a 
-      href={href} 
-      target="_blank" 
+    <a
+      href={href}
+      target="_blank"
       rel="noopener noreferrer"
       className="flex items-center gap-1 text-primary hover:underline mt-2 text-sm"
     >
-      <FileText className="h-4 w-4" /> Zobrazit certifikát
+      <FileText className="h-4 w-4" /> {pick("Zobrazit certifikát", "View certificate")}
     </a>
   );
 
   const timeline = [
     {
       year: "2010",
-      title: "Narodil jsem se",
-      description: "Můj příběh začíná v České republice.",
+      title: pick("Narodil jsem se", "I was born"),
+      description: pick("Můj příběh začíná v České republice.", "My story begins in the Czech Republic."),
       icon: Heart,
     },
     {
       year: "2017",
-      title: "První setkání s počítači",
-      description: "Začal jsem objevovat svět technologií a her.",
+      title: pick("První setkání s počítači", "First encounter with computers"),
+      description: pick("Začal jsem objevovat svět technologií a her.", "I started discovering the world of technology and games."),
       icon: Gamepad2,
     },
     {
       year: "2021/22",
-      title: "První řádky kódu (Python)",
+      title: pick("První řádky kódu (Python)", "First lines of code (Python)"),
       description: (
         <>
-          Napsal jsem svůj první program na online kroužku Pythonu od {vzdelaniBudoucnostiLink}. Okamžitě mě to chytlo.
+          {pick("Napsal jsem svůj první program na online kroužku Pythonu od", "I wrote my first program at an online Python course by")} {vzdelaniBudoucnostiLink}
+          {pick(". Okamžitě mě to chytlo.", ". I was hooked right away.")}
           <CertificateLink href="/certifikaty/python1_certifikat.pdf" />
         </>
       ),
       icon: Code,
     },
     {
-      year: "Vánoce 2021",
-      title: "Raspberry Pi 4 a serverový Linux",
-      description: "Dostal jsem své první Raspberry Pi 4. To byl můj vstup do světa serverového Linuxu, se kterým jsem pak dlouho experimentoval a učil se základy správy systémů.",
+      year: pick("Vánoce 2021", "Christmas 2021"),
+      title: pick("Raspberry Pi 4 a serverový Linux", "Raspberry Pi 4 and server Linux"),
+      description: pick(
+        "Dostal jsem své první Raspberry Pi 4. To byl můj vstup do světa serverového Linuxu, se kterým jsem pak dlouho experimentoval a učil se základy správy systémů.",
+        "I got my first Raspberry Pi 4. That was my entry into the world of server Linux, which I then experimented with for a long time while learning the basics of system administration.",
+      ),
       icon: Cpu,
     },
     {
       year: "2022",
-      title: "První Python terminálová aplikace",
-      description: "Vytvořil jsem svou první čistě Python terminálovou aplikaci na učení slovíček na angličtinu. Byla to moje první praktická aplikace.",
+      title: pick("První Python terminálová aplikace", "First Python terminal app"),
+      description: pick(
+        "Vytvořil jsem svou první čistě Python terminálovou aplikaci na učení slovíček na angličtinu. Byla to moje první praktická aplikace.",
+        "I built my first pure Python terminal app for learning English vocabulary. It was my first practical application.",
+      ),
       icon: Code,
     },
     {
       year: "2022",
-      title: "Základy webu (HTML/JS)",
+      title: pick("Základy webu (HTML/JS)", "Web basics (HTML/JS)"),
       description: (
         <>
-          Absolvoval jsem kroužek základů programování HTML a JavaScriptu.
-          <a 
-            href="/certifikaty/html_js_certifikat.pdf" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-primary hover:underline mt-2 text-sm"
-          >
-            <FileText className="h-4 w-4" /> Zobrazit certifikát
-          </a>
+          {pick("Absolvoval jsem kroužek základů programování HTML a JavaScriptu.", "I completed a course on the basics of HTML and JavaScript programming.")}
+          <CertificateLink href="/certifikaty/html_js_certifikat.pdf" />
         </>
       ),
       icon: Monitor,
     },
     {
       year: "2022/23",
-      title: "Navazující Python 2",
+      title: pick("Navazující Python 2", "Python 2 (follow-up)"),
       description: (
         <>
-          Pokračoval jsem v online kroužku programování Python 2, opět od {vzdelaniBudoucnostiLink}.
+          {pick("Pokračoval jsem v online kroužku programování Python 2, opět od", "I continued with the online Python 2 programming course, again by")} {vzdelaniBudoucnostiLink}.
           <CertificateLink href="/certifikaty/python2_certifikat.pdf" />
         </>
       ),
@@ -94,40 +97,43 @@ const MyStory = () => {
     },
     {
       year: "2022/23",
-      title: "Základy programovacího jazyka Java",
+      title: pick("Základy programovacího jazyka Java", "Java programming basics"),
       description: (
         <>
-          Online kroužek zaměřený na základy Javy. Naučil jsem se základní syntaxi a objektově orientované programování.
-          <a 
-            href="/certifikaty/java_certifikat.pdf" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-primary hover:underline mt-2 text-sm"
-          >
-            <FileText className="h-4 w-4" /> Zobrazit certifikát
-          </a>
+          {pick(
+            "Online kroužek zaměřený na základy Javy. Naučil jsem se základní syntaxi a objektově orientované programování.",
+            "An online course focused on the basics of Java. I learned the basic syntax and object-oriented programming.",
+          )}
+          <CertificateLink href="/certifikaty/java_certifikat.pdf" />
         </>
       ),
       icon: Code,
     },
     {
       year: "2023",
-      title: "Kurz Psaní všemi deseti",
-      description: "Absolvoval jsem kurz Psaní všemi deseti, což výrazně zrychlilo mou práci s kódem.",
+      title: pick("Kurz Psaní všemi deseti", "Touch typing course"),
+      description: pick(
+        "Absolvoval jsem kurz Psaní všemi deseti, což výrazně zrychlilo mou práci s kódem.",
+        "I completed a touch typing course, which significantly sped up my work with code.",
+      ),
       icon: Keyboard,
     },
     {
       year: "2023",
-      title: "Kroužek 3D tisku",
-      description: "Chodil jsem na kroužek 3D tisku v Techaku, kde jsem se naučil pracovat s modely a tiskárnou.",
+      title: pick("Kroužek 3D tisku", "3D printing club"),
+      description: pick(
+        "Chodil jsem na kroužek 3D tisku v Techaku, kde jsem se naučil pracovat s modely a tiskárnou.",
+        "I attended a 3D printing club at Techak, where I learned to work with models and a printer.",
+      ),
       icon: Printer,
     },
     {
       year: "2023/24",
-      title: "Navazující Python 3",
+      title: pick("Navazující Python 3", "Python 3 (follow-up)"),
       description: (
         <>
-          Další stupeň vzdělávání v Pythonu opět od {vzdelaniBudoucnostiLink}, kde jsem prohluboval své znalosti a řešil složitější logické úlohy.
+          {pick("Další stupeň vzdělávání v Pythonu opět od", "The next level of Python education, again by")} {vzdelaniBudoucnostiLink}
+          {pick(", kde jsem prohluboval své znalosti a řešil složitější logické úlohy.", ", where I deepened my knowledge and solved more complex logic tasks.")}
           <CertificateLink href="/certifikaty/python3_certifikat.pdf" />
         </>
       ),
@@ -135,68 +141,85 @@ const MyStory = () => {
     },
     {
       year: "2023/24",
-      title: "Programování her v Unity",
+      title: pick("Programování her v Unity", "Game programming in Unity"),
       description: (
         <>
-          Online kroužek Programování 2D a 3D her v Unity. Zaměřili jsme se hlavně na práci s UI Unity, přičemž C# kódy byly poskytovány.
-          <a 
-            href="/certifikaty/unity_certifikat.pdf" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-primary hover:underline mt-2 text-sm"
-          >
-            <FileText className="h-4 w-4" /> Zobrazit certifikát
-          </a>
+          {pick(
+            "Online kroužek Programování 2D a 3D her v Unity. Zaměřili jsme se hlavně na práci s UI Unity, přičemž C# kódy byly poskytovány.",
+            "An online course on programming 2D and 3D games in Unity. We focused mainly on working with the Unity UI, while the C# code was provided.",
+          )}
+          <CertificateLink href="/certifikaty/unity_certifikat.pdf" />
         </>
       ),
       icon: Gamepad2,
     },
     {
-      year: "Jaro 2024",
-      title: "První kroky s desktopovým Linuxem",
-      description: "Začal jsem využívat desktopové distribuce Linuxu jako svůj hlavní systém pro vývoj a každodenní práci.",
+      year: pick("Jaro 2024", "Spring 2024"),
+      title: pick("První kroky s desktopovým Linuxem", "First steps with desktop Linux"),
+      description: pick(
+        "Začal jsem využívat desktopové distribuce Linuxu jako svůj hlavní systém pro vývoj a každodenní práci.",
+        "I started using desktop Linux distributions as my main system for development and everyday work.",
+      ),
       icon: Server,
     },
     {
-      year: "Prosinec 2025",
-      title: "Veselé Vánoce",
-      description: "Vytvořil jsem malý vánoční projekt: webovou stránku s odpočtem a interaktivními prvky.",
+      year: pick("Prosinec 2025", "December 2025"),
+      title: pick("Veselé Vánoce", "Merry Christmas"),
+      description: pick(
+        "Vytvořil jsem malý vánoční projekt: webovou stránku s odpočtem a interaktivními prvky.",
+        "I made a small Christmas project: a website with a countdown and interactive elements.",
+      ),
       icon: Gift,
     },
     {
-      year: "Únor 2026",
-      title: "Vytvořil jsem Edu | by plojharsim",
-      description: "Postavil jsem vzdělávací platformu, která mění učení v interaktivní zážitek, s chytrou správou znalostí a cloudovou synchronizací.",
+      year: pick("Únor 2026", "February 2026"),
+      title: pick("Vytvořil jsem Edu | by plojharsim", "I created Edu | by plojharsim"),
+      description: pick(
+        "Postavil jsem vzdělávací platformu, která mění učení v interaktivní zážitek, s chytrou správou znalostí a cloudovou synchronizací.",
+        "I built a learning platform that turns studying into an interactive experience, with smart knowledge management and cloud sync.",
+      ),
       icon: Rocket,
     },
     {
-      year: "Květen 2026",
-      title: "Přijali mě na SSPŠ",
-      description: "Dostal jsem se na SSPŠ, což pro mě znamenalo začátek další kapitoly.",
+      year: pick("Květen 2026", "May 2026"),
+      title: pick("Přijali mě na SSPŠ", "Accepted to SSPŠ"),
+      description: pick(
+        "Dostal jsem se na SSPŠ, což pro mě znamenalo začátek další kapitoly.",
+        "I got into SSPŠ, which marked the start of another chapter for me.",
+      ),
       icon: GraduationCap,
     },
     {
-      year: "Září 2026",
-      title: "Nástup na SSPŠ",
-      description: "Nastoupil jsem na SSPŠ a začal studovat.",
+      year: pick("Září 2026", "September 2026"),
+      title: pick("Nástup na SSPŠ", "Starting at SSPŠ"),
+      description: pick("Nastoupil jsem na SSPŠ a začal studovat.", "I started at SSPŠ and began my studies."),
       icon: BookOpen,
     },
     {
-      year: "Říjen 2026",
-      title: "Postavil jsem Classmate",
-      description: "Vytvořil jsem Classmate, aplikaci pro celou třídu nebo školu s rozvrhem z Bakalářů, společnými úkoly, testy a poznámkami.",
+      year: pick("Říjen 2026", "October 2026"),
+      title: pick("Postavil jsem Classmate", "I built Classmate"),
+      description: pick(
+        "Vytvořil jsem Classmate, aplikaci pro celou třídu nebo školu s rozvrhem z Bakalářů, společnými úkoly, testy a poznámkami.",
+        "I built Classmate, an app for a whole class or school with a timetable from Bakaláři, shared homework, tests and notes.",
+      ),
       icon: Rocket,
     },
     {
-      year: "Listopad 2026",
-      title: "Classmate byl ukončen",
-      description: "Po více než měsíci provozu jsem Classmate ukončil a projekt už dál nepokračuje.",
+      year: pick("Listopad 2026", "November 2026"),
+      title: pick("Classmate byl ukončen", "Classmate was discontinued"),
+      description: pick(
+        "Po více než měsíci provozu jsem Classmate ukončil a projekt už dál nepokračuje.",
+        "After running for more than a month, I discontinued Classmate and the project no longer continues.",
+      ),
       icon: Rocket,
     },
     {
-      year: "Nyní",
-      title: "Neustálé učení",
-      description: "Pokračuji v rozvoji svých dovedností a hledám nové výzvy, zejména v Reactu a TypeScriptu.",
+      year: pick("Nyní", "Now"),
+      title: pick("Neustálé učení", "Constant learning"),
+      description: pick(
+        "Pokračuji v rozvoji svých dovedností a hledám nové výzvy, zejména v Reactu a TypeScriptu.",
+        "I keep developing my skills and looking for new challenges, especially in React and TypeScript.",
+      ),
       icon: GraduationCap,
     },
   ];
@@ -209,10 +232,10 @@ const MyStory = () => {
       <section className="pt-32 pb-16 px-4">
         <div className="container max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            Můj <span className="text-gradient">Příběh</span>
+            {pick("Můj", "My")} <span className="text-gradient">{pick("Příběh", "Story")}</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Od zvědavého kluka ke studentovi a tvůrci webů a aplikací. Tady je moje cesta světem technologií.
+            {pick("Od zvědavého kluka ke studentovi a tvůrci webů a aplikací. Tady je moje cesta světem technologií.", "From a curious kid to a student and creator of websites and apps. This is my journey through the world of technology.")}
           </p>
         </div>
       </section>

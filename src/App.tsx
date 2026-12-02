@@ -30,6 +30,12 @@ const App = () => (
           <Route path="/projekty" element={<ProjectsPage />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogPost />} />
+          {/* Anglická verze */}
+          <Route path="/en" element={<Index />} />
+          <Route path="/en/my-story" element={<MyStory />} />
+          <Route path="/en/projects" element={<ProjectsPage />} />
+          <Route path="/en/blog" element={<Blog />} />
+          <Route path="/en/blog/:id" element={<BlogPost />} />
           {/* Odstraněné routy:
           <Route path="/youtube" element={<YouTube />} />
           <Route path="/pohled-na-ai" element={<AIView />} />

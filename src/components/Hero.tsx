@@ -1,11 +1,16 @@
 import { Github, Mail, ArrowDown, Youtube } from "lucide-react";
 import { getAge } from "@/lib/age";
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/i18n";
 import Typewriter from "@/components/Typewriter";
 
-const roles = ["student", "vibecoder", "tvůrce webů", "selfhoster"];
+const roles = {
+  cs: ["student", "vibecoder", "tvůrce webů", "selfhoster"],
+  en: ["student", "vibecoder", "web creator", "selfhoster"],
+};
 
 const Hero = () => {
+  const { lang, pick } = useI18n();
   const handleMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
@@ -43,7 +48,7 @@ const Hero = () => {
               <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-status-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
-            <span className="text-sm font-mono text-primary">{getAge()} let • Student</span>
+            <span className="text-sm font-mono text-primary">{getAge()} {pick("let • Student", "years old • Student")}</span>
           </div>
 
           {/* Name */}
@@ -54,25 +59,25 @@ const Hero = () => {
 
           {/* Subtitle */}
           <p className="text-lg md:text-2xl text-muted-foreground mb-2 md:mb-4 font-mono animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            <span className="text-primary">&gt;</span> jsem <Typewriter words={roles} />
+            <span className="text-primary">&gt;</span> {pick("jsem", "I am a")} <Typewriter key={lang} words={roles[lang]} />
           </p>
 
           {/* Description */}
           <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto mb-6 md:mb-10 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            Mladý vývojář s vášní pro vytváření moderních webových aplikací a učení se novým technologiím.
+            {pick("Mladý vývojář s vášní pro vytváření moderních webových aplikací a učení se novým technologiím.", "A young developer passionate about building modern web applications and learning new technologies.")}
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 justify-center animate-fade-in" style={{ animationDelay: "0.4s" }}>
             <Button variant="glow" size="lg" asChild>
               <a href="#projekty">
-                Moje projekty
+                {pick("Moje projekty", "My projects")}
               </a>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <a href="#kontakt">
                 <Mail className="mr-2 h-5 w-5" />
-                Kontaktuj mě
+                {pick("Kontaktuj mě", "Contact me")}
               </a>
             </Button>
           </div>
@@ -112,7 +117,7 @@ const Hero = () => {
       {/* Scroll indicator - positioned bottom on mobile to avoid overlap */}
       <a 
         href="#o-mne"
-        aria-label="Přejít na sekci O mně"
+        aria-label={pick("Přejít na sekci O mně", "Scroll to the About section")}
         className="absolute bottom-2 md:bottom-8 left-0 right-0 flex justify-center animate-bounce z-10 text-muted-foreground hover:text-primary transition-colors"
       >
         <ArrowDown className="h-6 w-6" />

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { getLang } from "@/i18n";
 
 /**
  * Globální efekty: odhalení prvků s `data-reveal` při scrollu
@@ -7,6 +8,14 @@ import { useLocation } from "react-router-dom";
  */
 const EffectsProvider = () => {
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.documentElement.lang = getLang(pathname);
+    const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : "";
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", `https://plojharsim.cz${path}`);
+  }, [pathname]);
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {

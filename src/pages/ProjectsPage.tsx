@@ -4,10 +4,12 @@ import Footer from "@/components/Footer";
 import { ExternalLink, Github, Folder, Code2, Layout, Database, Smartphone, ShoppingCart, Gift, Home, GraduationCap, Flame, Users, School } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { projects } from "@/data/projects";
+import { projects, statusLabels } from "@/data/projects";
+import { useI18n } from "@/i18n";
 
 const ProjectsPage = () => {
-  usePageTitle("Projekty");
+  const { pick, t } = useI18n();
+  usePageTitle(pick("Projekty", "Projects"));
   // Definice barev pro statusy
   const getStatusDetails = (status: string) => {
     switch (status) {
@@ -56,10 +58,10 @@ const ProjectsPage = () => {
       <section className="pt-32 pb-16 px-4">
         <div className="container max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            Moje <span className="text-gradient">Projekty</span>
+            {pick("Moje", "My")} <span className="text-gradient">{pick("Projekty", "Projects")}</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Kompletní seznam mých prací, od webových aplikací až po drobné skripty a experimenty.
+            {pick("Kompletní seznam mých prací, od webových aplikací až po drobné skripty a experimenty.", "A complete list of my work, from web applications to small scripts and experiments.")}
           </p>
         </div>
       </section>
@@ -104,15 +106,15 @@ const ProjectsPage = () => {
 
                   <div className="mb-3">
                     <Badge variant="outline" className={`font-mono text-[10px] uppercase tracking-wider ${getStatusDetails(project.status)}`}>
-                      {project.status}
+                      {t(statusLabels[project.status])}
                     </Badge>
                   </div>
 
                   <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
-                    {project.title}
+                    {pick(project.title, project.titleEn ?? project.title)}
                   </h3>
                   <p className="text-muted-foreground mb-6 flex-grow">
-                    {project.description}
+                    {t(project.description)}
                   </p>
 
                   <div className="flex flex-wrap gap-2">
@@ -134,14 +136,14 @@ const ProjectsPage = () => {
 
       <section className="py-24 px-4 bg-primary/5">
         <div className="container max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Chceš vidět víc?</h2>
+          <h2 className="text-3xl font-bold mb-6">{pick("Chceš vidět víc?", "Want to see more?")}</h2>
           <p className="text-muted-foreground mb-8 text-lg">
-            Většinu svého kódu sdílím jako open-source na GitHubu. Sleduj moji aktivitu a přispěj k mým projektům.
+            {pick("Většinu svého kódu sdílím jako open-source na GitHubu. Sleduj moji aktivitu a přispěj k mým projektům.", "I share most of my code as open source on GitHub. Follow my activity and contribute to my projects.")}
           </p>
           <Button variant="glow" size="lg" asChild>
             <a href="https://github.com/plojharsim" target="_blank" rel="noopener noreferrer">
               <Github className="mr-2 h-5 w-5" />
-              Můj GitHub profil
+              {pick("Můj GitHub profil", "My GitHub profile")}
             </a>
           </Button>
         </div>

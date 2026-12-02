@@ -1,6 +1,8 @@
 import { Heart } from "lucide-react";
+import { useI18n } from "@/i18n";
 
 const Footer = () => {
+  const { pick } = useI18n();
   return (
     <footer className="py-8 border-t border-border">
       <div className="container px-4">
@@ -9,7 +11,7 @@ const Footer = () => {
             <span>© {new Date().getFullYear()} Šimon Plojhar</span>
             <span className="hidden md:inline">|</span>
             <span className="flex items-center gap-1">
-              Vytvořeno s <Heart className="h-4 w-4 text-primary fill-primary" /> v České republice
+              {pick("Vytvořeno s", "Made with")} <Heart className="h-4 w-4 text-primary fill-primary" /> {pick("v České republice", "in the Czech Republic")}
             </span>
           </div>
           

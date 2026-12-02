@@ -2,10 +2,12 @@ import { ExternalLink, Folder, ArrowRight, Flame, Layout, Users } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
-import { projects, type Project } from "@/data/projects";
+import { useI18n } from "@/i18n";
+import { projects, statusLabels, type Project } from "@/data/projects";
 
 const Projects = () => {
   const navigate = useNavigate();
+  const { pick, to, t } = useI18n();
 
   const getStatusDetails = (status: string) => {
     switch (status) {
@@ -32,7 +34,7 @@ const Projects = () => {
     .filter((project): project is Project => Boolean(project));
 
   const handleShowAllProjects = () => {
-    navigate("/projekty");
+    navigate(to("projects"));
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
@@ -43,12 +45,12 @@ const Projects = () => {
       <div className="container relative z-10 px-4">
         <div className="max-w-4xl mx-auto">
           <div data-reveal className="text-center mb-16">
-            <h2 className="text-sm font-mono text-primary mb-4">// PROJEKTY</h2>
+            <h2 className="text-sm font-mono text-primary mb-4">// {pick("PROJEKTY", "PROJECTS")}</h2>
             <h3 className="text-4xl md:text-5xl font-bold mb-6">
-              Na čem <span className="text-gradient">pracuji</span>
+              {pick("Na čem", "What I'm")} <span className="text-gradient">{pick("pracuji", "working on")}</span>
             </h3>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Ukázka mých nejzajímavějších projektů.
+              {pick("Ukázka mých nejzajímavějších projektů.", "A selection of my most interesting projects.")}
             </p>
           </div>
 
@@ -78,15 +80,15 @@ const Projects = () => {
 
                 <div className="mb-2">
                   <Badge variant="outline" className={`font-mono text-[10px] uppercase tracking-wider ${getStatusDetails(project.status)}`}>
-                    {project.status}
+                    {t(statusLabels[project.status])}
                   </Badge>
                 </div>
 
                 <h4 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
-                  {project.title}
+                  {pick(project.title, project.titleEn ?? project.title)}
                 </h4>
                 <p className="text-muted-foreground text-sm mb-4 flex-grow">
-                  {project.description}
+                  {t(project.description)}
                 </p>
 
                 <div className="flex flex-wrap gap-2">
@@ -106,12 +108,12 @@ const Projects = () => {
 
           <div className="text-center mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button variant="glow" onClick={handleShowAllProjects}>
-              Zobrazit všechny projekty
+              {pick("Zobrazit všechny projekty", "View all projects")}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <Button variant="outline" asChild>
               <a href="https://github.com/plojharsim" target="_blank" rel="noopener noreferrer">
-                Více na GitHubu
+                {pick("Více na GitHubu", "More on GitHub")}
               </a>
             </Button>
           </div>

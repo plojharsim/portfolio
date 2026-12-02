@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useI18n, switchLangPath, type Lang } from "@/i18n";
 import ScrollProgress from "@/components/ScrollProgress";
 
 const Navigation = () => {
@@ -9,6 +10,8 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { lang, pick, to } = useI18n();
+  const homePath = to("home");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,14 +23,37 @@ const Navigation = () => {
   }, []);
 
   const navLinks = [
-    { href: "/", label: "Domů" },
-    { href: "/muj-pribeh", label: "Můj příběh" },
-    // { href: "/moje-budoucnost", label: "Moje budoucnost" }, // Odstraněno
-    { href: "/projekty", label: "Projekty" },
-    { href: "/blog", label: "Blog" },
-    // { href: "/youtube", label: "YouTube" }, // Odstraněno
-    // { href: "/pohled-na-ai", label: "Pohled na AI" }, // Odstraněno
+    { href: to("home"), label: pick("Domů", "Home") },
+    { href: to("story"), label: pick("Můj příběh", "My story") },
+    { href: to("projects"), label: pick("Projekty", "Projects") },
+    { href: to("blog"), label: "Blog" },
   ];
+
+  const switchLang = (target: Lang) => {
+    if (target === lang) return;
+    navigate(switchLangPath(location.pathname, target));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setIsMobileMenuOpen(false);
+  };
+
+  const LangSwitch = () => (
+    <div className="flex items-center rounded-full border border-border p-0.5 text-xs font-mono" role="group" aria-label={pick("Jazyk", "Language")}>
+      {(["cs", "en"] as const).map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => switchLang(code)}
+          aria-pressed={lang === code}
+          lang={code}
+          className={`px-2.5 py-1 rounded-full uppercase transition-colors ${
+            lang === code ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary"
+          }`}
+        >
+          {code}
+        </button>
+      ))}
+    </div>
+  );
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -42,10 +68,10 @@ const Navigation = () => {
 
   const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    if (location.pathname === "/") {
+    if (location.pathname === homePath) {
       document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
     } else {
-      navigate("/");
+      navigate(homePath);
       setTimeout(() => {
         document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
       }, 100);
@@ -61,7 +87,7 @@ const Navigation = () => {
       <div className="container px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="/" onClick={(e) => handleNavClick(e, "/")} className="text-xl font-bold text-gradient">
+          <a href={homePath} onClick={(e) => handleNavClick(e, homePath)} className="text-xl font-bold text-gradient">
             plojharsim
           </a>
 
@@ -82,13 +108,14 @@ const Navigation = () => {
                 {link.label}
               </a>
             ))}
+            <LangSwitch />
             <Button variant="glow" size="sm" asChild>
-              <a href="/#kontakt" onClick={handleContactClick}>Kontaktuj mě</a>
+              <a href={`${homePath}#kontakt`} onClick={handleContactClick}>{pick("Kontaktuj mě", "Contact me")}</a>
             </Button>
           </div>
 
           {/* Mobile menu button */}
-          <button className="md:hidden p-2 text-foreground" aria-label={isMobileMenuOpen ? "Zavřít menu" : "Otevřít menu"} aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          <button className="md:hidden p-2 text-foreground" aria-label={isMobileMenuOpen ? pick("Zavřít menu", "Close menu") : pick("Otevřít menu", "Open menu")} aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
@@ -108,9 +135,12 @@ const Navigation = () => {
                   {link.label}
                 </a>
               ))}
+              <div className="self-start">
+                <LangSwitch />
+              </div>
               <Button variant="glow" size="sm" asChild>
-                <a href="/#kontakt" onClick={handleContactClick}>
-                  Kontaktuj mě
+                <a href={`${homePath}#kontakt`} onClick={handleContactClick}>
+                  {pick("Kontaktuj mě", "Contact me")}
                 </a>
               </Button>
             </div>
