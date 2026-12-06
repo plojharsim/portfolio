@@ -2,6 +2,7 @@ import { usePageTitle } from "@/hooks/use-page-title";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useI18n } from "@/i18n";
+import { certificates } from "@/data/certificates";
 import { BookOpen, Rocket, Code, Gamepad2, GraduationCap, Heart, Monitor, Gift, Printer, Keyboard, FileText, Server, Cpu } from "lucide-react";
 
 const MyStory = () => {
@@ -50,7 +51,7 @@ const MyStory = () => {
         <>
           {pick("Napsal jsem svůj první program na online kroužku Pythonu od", "I wrote my first program at an online Python course by")} {vzdelaniBudoucnostiLink}
           {pick(". Okamžitě mě to chytlo.", ". I was hooked right away.")}
-          <CertificateLink href="/certifikaty/python1_certifikat.pdf" />
+          <CertificateLink href={certificates.python1} />
         </>
       ),
       icon: Code,
@@ -79,7 +80,7 @@ const MyStory = () => {
       description: (
         <>
           {pick("Absolvoval jsem kroužek základů programování HTML a JavaScriptu.", "I completed a course on the basics of HTML and JavaScript programming.")}
-          <CertificateLink href="/certifikaty/html_js_certifikat.pdf" />
+          <CertificateLink href={certificates.htmlJs} />
         </>
       ),
       icon: Monitor,
@@ -90,7 +91,7 @@ const MyStory = () => {
       description: (
         <>
           {pick("Pokračoval jsem v online kroužku programování Python 2, opět od", "I continued with the online Python 2 programming course, again by")} {vzdelaniBudoucnostiLink}.
-          <CertificateLink href="/certifikaty/python2_certifikat.pdf" />
+          <CertificateLink href={certificates.python2} />
         </>
       ),
       icon: BookOpen,
@@ -104,7 +105,7 @@ const MyStory = () => {
             "Online kroužek zaměřený na základy Javy. Naučil jsem se základní syntaxi a objektově orientované programování.",
             "An online course focused on the basics of Java. I learned the basic syntax and object-oriented programming.",
           )}
-          <CertificateLink href="/certifikaty/java_certifikat.pdf" />
+          <CertificateLink href={certificates.java} />
         </>
       ),
       icon: Code,
@@ -134,7 +135,7 @@ const MyStory = () => {
         <>
           {pick("Další stupeň vzdělávání v Pythonu opět od", "The next level of Python education, again by")} {vzdelaniBudoucnostiLink}
           {pick(", kde jsem prohluboval své znalosti a řešil složitější logické úlohy.", ", where I deepened my knowledge and solved more complex logic tasks.")}
-          <CertificateLink href="/certifikaty/python3_certifikat.pdf" />
+          <CertificateLink href={certificates.python3} />
         </>
       ),
       icon: BookOpen,
@@ -148,7 +149,7 @@ const MyStory = () => {
             "Online kroužek Programování 2D a 3D her v Unity. Zaměřili jsme se hlavně na práci s UI Unity, přičemž C# kódy byly poskytovány.",
             "An online course on programming 2D and 3D games in Unity. We focused mainly on working with the Unity UI, while the C# code was provided.",
           )}
-          <CertificateLink href="/certifikaty/unity_certifikat.pdf" />
+          <CertificateLink href={certificates.unity} />
         </>
       ),
       icon: Gamepad2,

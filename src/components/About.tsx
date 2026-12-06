@@ -1,5 +1,6 @@
 import { Code2, Lightbulb, Rocket } from "lucide-react";
-import { getAge } from "@/lib/age";
+import { getAge, getCodingYears } from "@/lib/age";
+import { certificateCount } from "@/data/certificates";
 import CountUp from "@/components/CountUp";
 import { useI18n } from "@/i18n";
 import { projects } from "@/data/projects";
@@ -25,9 +26,9 @@ const About = () => {
   ];
 
   const stats = [
-    { value: new Date().getFullYear() - 2021, suffix: "", label: pick("let programuji", "years of coding") },
-    { value: projects.filter((p) => p.status === "Vydáno" || p.status === "Ukončeno").length, suffix: "", label: pick("vydaných projektů", "released projects") },
-    { value: 6, suffix: "", label: pick("certifikátů z kroužků", "course certificates") },
+    { value: getCodingYears(), suffix: "", label: pick("let programuji", "years of coding") },
+    { value: projects.length, suffix: "", label: pick("vydaných projektů", "released projects") },
+    { value: certificateCount, suffix: "", label: pick("certifikátů z kroužků", "course certificates") },
   ];
 
   return (
